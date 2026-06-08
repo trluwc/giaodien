@@ -1,0 +1,492 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+/* ============================================
+   GLOBAL STYLES
+   ============================================ */
+:root {
+  --primary-green: #22c55e;
+  --primary-green-dark: #16a34a;
+  --primary-green-light: #dcfce7;
+  --text-dark: #1a1a2e;
+  --text-gray: #6b7280;
+  --text-light: #9ca3af;
+  --bg-white: #ffffff;
+  --bg-light: #f8faf9;
+  --bg-card: #f9fafb;
+  --border-color: #e5e7eb;
+  --border-light: #f3f4f6;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.07), 0 2px 4px -1px rgba(0, 0, 0, 0.04);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-white);
+  color: var(--text-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ============================================
+   NAVBAR STYLES
+   ============================================ */
+.navbar-plantify {
+  background: rgba(255, 255, 255, 0.95) !important;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border-light);
+  padding: 12px 0;
+  z-index: 1000;
+  transition: var(--transition);
+}
+
+.navbar-plantify:hover {
+  box-shadow: var(--shadow-sm);
+}
+
+.brand-logo {
+  display: flex !important;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none !important;
+}
+
+.brand-icon {
+  width: 36px;
+  height: 36px;
+  background: var(--primary-green);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  transition: var(--transition);
+}
+
+.brand-logo:hover .brand-icon {
+  transform: scale(1.05);
+  box-shadow: 0 0 0 4px rgba(34, 197, 94, 0.15);
+}
+
+.brand-text {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-dark) !important;
+  letter-spacing: -0.5px;
+}
+
+.nav-center {
+  gap: 4px;
+}
+
+.nav-item-custom {
+  color: var(--text-gray) !important;
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 8px 16px !important;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+  position: relative;
+}
+
+.nav-item-custom:hover {
+  color: var(--text-dark) !important;
+  background: var(--bg-light);
+}
+
+.nav-item-custom.active {
+  color: var(--text-dark) !important;
+  font-weight: 600;
+}
+
+.nav-right {
+  gap: 6px;
+}
+
+.nav-icon-btn {
+  width: 38px;
+  height: 38px;
+  display: flex !important;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--text-gray) !important;
+  transition: var(--transition);
+}
+
+.nav-icon-btn:hover {
+  background: var(--bg-light);
+  color: var(--text-dark) !important;
+}
+
+.nav-action-link {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-gray) !important;
+  padding: 8px 14px !important;
+  border-radius: var(--radius-sm);
+  transition: var(--transition);
+}
+
+.nav-action-link:hover {
+  color: var(--text-dark) !important;
+  background: var(--bg-light);
+}
+
+.btn-register {
+  background: var(--primary-green) !important;
+  border: none !important;
+  color: white !important;
+  font-size: 14px;
+  font-weight: 600;
+  padding: 8px 20px !important;
+  border-radius: 50px !important;
+  transition: var(--transition);
+  letter-spacing: 0.2px;
+}
+
+.btn-register:hover {
+  background: var(--primary-green-dark) !important;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 197, 94, 0.35);
+}
+
+.btn-register:active {
+  transform: translateY(0);
+}
+
+/* ============================================
+   PLANT DETAIL PAGE
+   ============================================ */
+.plant-detail-page {
+  padding-bottom: 60px;
+  position: relative;
+  min-height: calc(100vh - 70px);
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-gray);
+  text-decoration: none;
+  font-size: 14.5px;
+  font-weight: 500;
+  padding: 16px 0;
+  transition: var(--transition);
+}
+
+.back-link:hover {
+  color: var(--text-dark);
+  transform: translateX(-3px);
+}
+
+/* Plant Image */
+.plant-image-wrapper {
+  background: linear-gradient(145deg, #f0fdf4 0%, #ecfdf5 30%, #e8f5e9 60%, #f1f8e9 100%);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  transition: var(--transition);
+}
+
+.plant-image-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at 30% 80%, rgba(34, 197, 94, 0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.plant-image-wrapper:hover {
+  box-shadow: var(--shadow-lg);
+}
+
+.plant-image {
+  width: 85%;
+  height: 85%;
+  object-fit: contain;
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  z-index: 1;
+}
+
+.plant-image-wrapper:hover .plant-image {
+  transform: scale(1.03);
+}
+
+/* Plant Info */
+.plant-info {
+  padding: 10px 0 0 20px;
+}
+
+.difficulty-badge {
+  background: var(--primary-green-light) !important;
+  color: var(--primary-green-dark) !important;
+  font-size: 13px;
+  font-weight: 600;
+  padding: 5px 16px;
+  border-radius: 50px;
+  letter-spacing: 0.3px;
+}
+
+.plant-name {
+  font-size: 42px;
+  font-weight: 800;
+  color: var(--text-dark);
+  letter-spacing: -1.5px;
+  line-height: 1.1;
+  margin: 16px 0 6px;
+}
+
+.plant-scientific-name {
+  font-size: 18px;
+  color: var(--text-light);
+  font-style: italic;
+  font-weight: 400;
+  margin-bottom: 12px;
+}
+
+.plant-tags {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.plant-tag {
+  font-size: 13.5px;
+  color: var(--text-gray);
+  font-weight: 500;
+  position: relative;
+  padding-left: 10px;
+}
+
+.plant-tag::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 4px;
+  height: 4px;
+  background: var(--text-light);
+  border-radius: 50%;
+}
+
+.plant-tag:first-child {
+  padding-left: 0;
+}
+
+.plant-tag:first-child::before {
+  display: none;
+}
+
+.plant-description {
+  font-size: 15px;
+  color: var(--text-gray);
+  line-height: 1.75;
+  margin-bottom: 28px;
+  max-width: 560px;
+}
+
+/* Care Grid */
+.care-grid {
+  margin-top: 4px;
+}
+
+.care-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  background: var(--bg-white);
+  border: 1.5px solid var(--border-color);
+  border-radius: var(--radius-md);
+  padding: 18px 20px;
+  transition: var(--transition);
+  cursor: default;
+}
+
+.care-card:hover {
+  border-color: var(--primary-green);
+  box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.08);
+  transform: translateY(-2px);
+}
+
+.care-card-icon {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.care-icon.water {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.08);
+  border-radius: 50%;
+  padding: 6px;
+  width: 44px;
+  height: 44px;
+}
+
+.care-icon.sun {
+  color: #f59e0b;
+  background: rgba(245, 158, 11, 0.08);
+  border-radius: 50%;
+  padding: 6px;
+  width: 44px;
+  height: 44px;
+}
+
+.care-icon.temp {
+  color: #ef4444;
+  background: rgba(239, 68, 68, 0.08);
+  border-radius: 50%;
+  padding: 8px;
+  width: 44px;
+  height: 44px;
+}
+
+.care-icon.humidity {
+  color: #06b6d4;
+  background: rgba(6, 182, 212, 0.08);
+  border-radius: 50%;
+  padding: 8px;
+  width: 44px;
+  height: 44px;
+}
+
+.care-card-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.care-label {
+  font-size: 13px;
+  color: var(--text-light);
+  font-weight: 500;
+  letter-spacing: 0.2px;
+}
+
+.care-value {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-dark);
+}
+
+/* Floating AI Button */
+.floating-ai-btn {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--primary-green);
+  border: none;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 24px rgba(34, 197, 94, 0.35);
+  transition: var(--transition);
+  z-index: 999;
+}
+
+.floating-ai-btn:hover {
+  background: var(--primary-green-dark);
+  transform: translateY(-3px) scale(1.05);
+  box-shadow: 0 12px 32px rgba(34, 197, 94, 0.45);
+}
+
+.floating-ai-btn:active {
+  transform: translateY(-1px) scale(1);
+}
+
+/* ============================================
+   RESPONSIVE STYLES
+   ============================================ */
+@media (max-width: 991px) {
+  .plant-info {
+    padding: 20px 0 0 0;
+  }
+  
+  .plant-name {
+    font-size: 32px;
+  }
+
+  .plant-image-wrapper {
+    max-width: 500px;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 575px) {
+  .plant-name {
+    font-size: 28px;
+  }
+
+  .care-card {
+    padding: 14px 16px;
+  }
+  
+  .plant-description {
+    font-size: 14px;
+  }
+}
+
+/* ============================================
+   ANIMATIONS
+   ============================================ */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.plant-info {
+  animation: fadeInUp 0.6s ease-out;
+}
+
+.plant-image-wrapper {
+  animation: fadeInUp 0.6s ease-out 0.1s both;
+}
+
+.care-card {
+  animation: fadeInUp 0.5s ease-out both;
+}
+
+.care-grid .col-6:nth-child(1) .care-card { animation-delay: 0.2s; }
+.care-grid .col-6:nth-child(2) .care-card { animation-delay: 0.3s; }
+.care-grid .col-6:nth-child(3) .care-card { animation-delay: 0.4s; }
+.care-grid .col-6:nth-child(4) .care-card { animation-delay: 0.5s; }
